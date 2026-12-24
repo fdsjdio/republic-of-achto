@@ -1,9 +1,18 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" style="background:#ffffff;color:#16324a;color-scheme:light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<script>
+/* Always start in light mode, whatever the device setting is.
+   Dark mode is only entered by tapping the switch at the foot of the page. */
+document.documentElement.setAttribute("data-theme", "light");
+document.documentElement.style.background = "#ffffff";
+document.documentElement.style.color = "#16324a";
+document.documentElement.style.colorScheme = "light";
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-420 -420 840 840'%3E%3Crect x='-120' y='-120' width='240' height='240' fill='%233E9BE0'/%3E%3Cpath fill='%233E9BE0' fill-rule='evenodd' d='M-114 -394H114V-166H-114ZM-94 -374H94V-186H-94ZM-114 166H114V394H-114ZM-94 186H94V374H-94ZM-394 -114H-166V114H-394ZM-374 -94H-186V94H-374ZM166 -114H394V114H166ZM186 -94H374V94H186ZM-362 -362H-150V-150H-362ZM-342 -342H-170V-170H-342ZM150 -362H362V-150H150ZM170 -342H342V-170H170ZM-362 150H-150V362H-362ZM-342 170H-170V342H-342ZM150 150H362V362H150ZM170 170H342V342H170Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +22,18 @@
   * { box-sizing: border-box; }
   :root { color-scheme:light; --blue:#3E9BE0; --blue-deep:#1f6fae; --ink:#16324a; --muted:#5b7488; --line:#dcebf5; --wash:#f2f8fd; --bg:#ffffff; --surface:#ffffff; --topbar:rgba(255,255,255,.94); --soft:#33506a; --shadow:rgba(22,50,74,.14); }
   html[data-theme="dark"] { color-scheme:dark; --blue:#5cb0e8; --blue-deep:#8ecdf5; --ink:#e9f3fb; --muted:#a3bdd1; --line:#23425e; --wash:#142c42; --bg:#0b1a29; --surface:#102536; --topbar:rgba(11,26,41,.94); --soft:#c6d9e8; --shadow:rgba(0,0,0,.45); }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background:#ffffff; color:#16324a; }
+  /* Light mode is pinned to literal white / dark ink at the highest
+     priority, so a device in dark mode can never render it grey-black.
+     These rules only apply while data-theme="light"; the foot switch
+     flips data-theme (and the inline styles) to enter dark mode. */
+  html[data-theme="light"] { background:#ffffff !important; color:#16324a !important; color-scheme:light !important; }
+  html[data-theme="light"] body { background:#ffffff !important; color:#16324a !important; }
+  html[data-theme="light"] .topbar { background:rgba(255,255,255,.94) !important; }
+  html[data-theme="dark"] { background:#0b1a29 !important; color:#e9f3fb !important; color-scheme:dark !important; }
+  html[data-theme="dark"] body { background:#0b1a29 !important; color:#e9f3fb !important; }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} body{transition:none} }
-  body { margin:0; background:var(--bg); color:var(--ink); transition:background-color .25s ease,color .25s ease; line-height:1.75;
+  body { margin:0; background:#ffffff; color:#16324a; transition:background-color .25s ease,color .25s ease; line-height:1.75;
     font-family:"Noto Sans","Noto Sans SC","Noto Sans TC","Noto Sans JP","Noto Sans KR",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)); }
   html[lang="zh-CN"] body{font-family:"Noto Sans SC","Noto Sans",sans-serif}
@@ -150,7 +168,7 @@
   }
 </style>
 </head>
-<body>
+<body style="background:#ffffff;color:#16324a">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="achto-emblem" viewBox="-420 -420 840 840"><rect x="-120" y="-120" width="240" height="240" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M-114 -394H114V-166H-114ZM-94 -374H94V-186H-94ZM-114 166H114V394H-114ZM-94 186H94V374H-94ZM-394 -114H-166V114H-394ZM-374 -94H-186V94H-374ZM166 -114H394V114H166ZM186 -94H374V94H186ZM-362 -362H-150V-150H-362ZM-342 -342H-170V-170H-342ZM150 -362H362V-150H150ZM170 -342H342V-170H170ZM-362 150H-150V362H-362ZM-342 170H-170V342H-342ZM150 150H362V362H150ZM170 170H342V342H170Z"/></symbol></defs></svg>
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
@@ -775,10 +793,30 @@ for (var n = 0; n < navLinks.length; n++) {
 }
 
 var themeToggle = document.getElementById("themeToggle");
-themeToggle.addEventListener("click", function () {
-  var dark = document.documentElement.getAttribute("data-theme") !== "dark";
-  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+
+function applyTheme(dark) {
+  var root = document.documentElement;
+  var bg = dark ? "#0b1a29" : "#ffffff";
+  var ink = dark ? "#e9f3fb" : "#16324a";
+  root.setAttribute("data-theme", dark ? "dark" : "light");
+  root.style.background = bg;
+  root.style.color = ink;
+  root.style.colorScheme = dark ? "dark" : "light";
+  document.body.style.background = bg;
+  document.body.style.color = ink;
+  var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (schemeMeta) schemeMeta.setAttribute("content", dark ? "dark" : "light");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", bg);
   themeToggle.setAttribute("aria-checked", dark ? "true" : "false");
+}
+
+/* Initial state is always light, regardless of the device setting.
+   Only tapping the switch below enters dark mode, for this session. */
+applyTheme(false);
+
+themeToggle.addEventListener("click", function () {
+  applyTheme(document.documentElement.getAttribute("data-theme") !== "dark");
 });
 
 setLang("en");
