@@ -143,6 +143,11 @@ document.documentElement.style.colorScheme = "only light";
   .contact-band>*{position:relative}
   .contact-band .rule{margin-left:auto;margin-right:auto}
   .contact-band p{max-width:520px;margin:0 auto;font-size:16px;color:rgba(255,255,255,.92)}
+  .contact-band .contact-email{margin-top:28px;max-width:none}
+  .contact-band .contact-email a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f6fae;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:14px 30px;border-radius:999px;word-break:break-all}
+  .contact-band .contact-email a:hover{background:#f2f8fd}
+  .contact-band .contact-email a:focus-visible{outline:3px solid #8ecdf5;outline-offset:3px}
+  .contact-band .contact-email svg{width:20px;height:20px;flex:none}
   footer{margin-top:84px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px}
   footer .foot-name{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.06em;margin-bottom:4px}
   footer .credits{font-size:12px;margin-top:14px}
@@ -410,8 +415,8 @@ document.documentElement.style.colorScheme = "only light";
   <section class="contact-band">
     <h2 data-i18n="nav_contact">Contact</h2>
     <div class="rule"></div>
-    <span class="badge" data-i18n="coming_soon">Coming soon</span>
     <p data-i18n="contact_p"></p>
+    <p class="contact-email"><a href="mailto:contact@achto.org"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>contact@achto.org</a></p>
   </section>
 </div>
 
@@ -512,7 +517,7 @@ var I18N = {
     citizen_note: "Applications are not yet open. The Citizenship and Territory Registry will announce the opening here — coming soon.",
     clouds_alt: "White clouds seen from above under a blue sky",
     clouds_cap: "Above the clouds, borders disappear.",
-    contact_p: "Official contact channels of the Republic will be announced here.",
+    contact_p: "For enquiries concerning the Republic or citizenship, please write to us at the following address.",
     theme_dark: "Dark mode",
     credits: "Photographs: ocean and clouds via Unsplash, Earth by NASA, stars via Pexels. Typeface: Noto Sans (SIL Open Font License).",
     nav_constitution: "Constitution",
@@ -612,7 +617,7 @@ var I18N = {
     citizen_note: "申请尚未开放。公民与领土登记局将在此公布开放时间，敬请期待。",
     clouds_alt: "蓝天下从高空俯瞰的白色云海",
     clouds_cap: "云海之上，国界消失。",
-    contact_p: "共和国的官方联系方式将在此公布。",
+    contact_p: "如需咨询共和国或公民资格相关事宜，请通过以下邮箱与我们联系。",
     theme_dark: "黑夜模式",
     credits: "照片来源：海洋与云海来自 Unsplash，地球来自 NASA，星空来自 Pexels。字体：Noto Sans（SIL 开放字体许可证）。",
     nav_constitution: "宪法",
@@ -712,7 +717,7 @@ var I18N = {
     citizen_note: "申請尚未開放。公民與領土登記局將在此公布開放時間，敬請期待。",
     clouds_alt: "藍天下從高空俯瞰的白色雲海",
     clouds_cap: "雲海之上，國界消失。",
-    contact_p: "共和國的官方聯絡方式將在此公布。",
+    contact_p: "如需諮詢共和國或公民資格相關事宜，請透過以下電子郵件與我們聯絡。",
     theme_dark: "夜間模式",
     credits: "照片來源：海洋與雲海來自 Unsplash，地球來自 NASA，星空來自 Pexels。字體：Noto Sans（SIL 開放字體許可證）。",
     nav_constitution: "憲法",
@@ -812,7 +817,7 @@ var I18N = {
     citizen_note: "신청 접수는 아직 시작되지 않았습니다. 접수 시작은 시민·영토 등록국이 이곳에서 알려 드립니다.",
     clouds_alt: "푸른 하늘 아래 높은 곳에서 내려다본 흰 구름바다",
     clouds_cap: "구름 위에서 보면 국경은 보이지 않습니다.",
-    contact_p: "공식 연락처는 준비되는 대로 이곳에서 안내해 드립니다.",
+    contact_p: "공화국이나 시민권에 관한 문의는 아래 이메일로 보내 주십시오.",
     theme_dark: "다크 모드",
     credits: "사진 제공: 바다와 구름은 Unsplash, 지구는 NASA, 별하늘은 Pexels. 서체: Noto Sans(SIL 오픈 폰트 라이선스).",
     nav_constitution: "헌법",
@@ -912,7 +917,7 @@ var I18N = {
     citizen_note: "申請の受付は、まだ始まっていません。受付の開始は、市民・領土登記局からこちらでお知らせします。",
     clouds_alt: "青空の下、高空から見下ろす白い雲海",
     clouds_cap: "雲の上から見れば、国境はない。",
-    contact_p: "公式の連絡先は、準備が整い次第、こちらでご案内します。",
+    contact_p: "共和国や市民権に関するお問い合わせは、下記のメールアドレスまでお寄せください。",
     theme_dark: "ダークモード",
     credits: "写真提供：海と雲はUnsplash、地球はNASA、星空はPexels。書体：Noto Sans（SILオープンフォントライセンス）。",
     nav_constitution: "憲法",
