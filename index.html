@@ -173,6 +173,10 @@ document.documentElement.style.colorScheme = "only light";
   footer{margin-top:84px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px}
   footer .foot-name{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.06em;margin-bottom:4px}
   footer .credits{font-size:12px;margin-top:14px}
+  footer .foot-links{margin-top:14px;display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap}
+  footer .foot-links a{font-weight:600;color:var(--blue-deep);text-decoration:none}
+  footer .foot-links a:hover{text-decoration:underline;text-underline-offset:3px}
+  footer .foot-links a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
   .theme-row{margin-top:22px}
   .theme-switch{appearance:none;cursor:pointer;font:inherit;font-size:13px;color:var(--muted);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 15px;display:inline-flex;align-items:center;gap:10px;line-height:1}
   .theme-switch:hover{color:var(--blue-deep);border-color:var(--blue)}
@@ -474,6 +478,7 @@ document.documentElement.style.colorScheme = "only light";
   <footer>
     <p class="foot-name" data-i18n="name_plain"></p>
     <p data-i18n="foot_sub"></p>
+    <p class="foot-links"><a href="https://www.youtube.com/@republicofachto" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/RepublicOfAchto" target="_blank" rel="noopener noreferrer">X</a></p>
     <p class="credits" data-i18n="credits"></p>
     <p class="theme-row"><button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false"><span data-i18n="theme_dark">Dark mode</span><span class="track" aria-hidden="true"><span class="knob"></span></span></button></p>
   </footer>
@@ -1196,6 +1201,17 @@ function buildClonePage(page) {
   clone.removeAttribute("data-source");
   var withIds = clone.querySelectorAll("[id]");
   for (var i = 0; i < withIds.length; i++) withIds[i].removeAttribute("id");
+  if (page === "citizen") {
+    /* On the Become a Citizen page itself, state up front that
+       registration is not yet open, instead of at the very end.
+       The homepage overview section keeps its original order. */
+    var note = clone.querySelector('[data-i18n="citizen_note"]');
+    var rule = clone.querySelector(".rule");
+    if (note && rule) {
+      note.style.marginTop = "0";
+      rule.parentNode.insertBefore(note, rule.nextSibling);
+    }
+  }
   host.appendChild(clone);
   builtPages[page] = true;
   setLang(currentLang);
